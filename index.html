@@ -1,4 +1,6 @@
 <title>Orange Chat</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F97316">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Prototipo funcional de Orange Chat, una app de mensajería social con chats, grupos, momentos de 24 horas, rachas y perfiles decorativos personalizables. Se puede abrir chats, enviar stickers, editar el perfil con temas, banners, marcos y fuentes, y hablar con Orange AI. Estilo naranja suave con mariposas y estrellas, parecido a los perfiles de Discord.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,6 +38,7 @@ button{cursor:pointer}
 .phone[data-app-theme="gris"]{--bg:#F4F4F6;--surface:#fff;--surface2:#E7E7EC;--soft:#D9D9E0;--tab:#ECECF0;--ink:#2B2B33;--muted:#5E5E6B;--accent:#9CA3AF;--accent-ink:#1F2937;--strong:#4B5563;--btn:#4B5563;--btn-ink:#fff;--line:#E0E0E6;--bubble-in:#fff;--shadow:rgba(40,40,60,.12);--blob:rgba(160,160,180,.26)}
 .phone svg{display:block}
 @media (max-width:480px){.phone{border-radius:26px}}
+@media (max-width:520px){body{padding:0}.stage{display:block;min-height:100dvh}.phone{max-width:none;height:100dvh;min-height:0;border-radius:0;box-shadow:none}}
 
 /* ---------- Views ---------- */
 .view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:18px 16px 104px;background:var(--bg);scrollbar-width:thin}
