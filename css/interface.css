@@ -118,8 +118,8 @@ h2.title { font-size: 27px; letter-spacing: -.04em; }
 .tab[aria-current="page"] { color: var(--strong); background: var(--surface2); box-shadow: none; }
 .tab[aria-current="page"] span { font-weight: 750; }
 .sheet { border-radius: 26px 26px 0 0; padding-bottom: max(22px, env(safe-area-inset-bottom, 0px)); }
-.pf-name h2 { font-family: 'Fredoka', var(--sans); }
-#v-perfil { background: radial-gradient(ellipse at top right,var(--blob),transparent 60%),var(--bg); }
+#v-perfil .pf-name h2, .pf-name h2 { font-family: var(--sans); font-weight: 760; }
+#v-perfil { background: var(--bg); }
 #v-editor .ed-prev { background: var(--surface2); }
 button { -webkit-tap-highlight-color: transparent; }
 @media (hover:hover) { .ib:hover, .btn.soft:hover, .tab:hover, .chat:hover { filter: brightness(.96); } }
@@ -218,8 +218,114 @@ button { -webkit-tap-highlight-color: transparent; }
   .msgs { padding: 24px max(28px, calc((100% - 740px)/2)); }
   .composer { padding-inline: max(20px, calc((100% - 760px)/2)); }
   .sheet { align-self: center; width: min(100%, 540px); border-radius: 27px 27px 0 0; }
-  #v-perfil > .pf { margin: -28px -34px 0; max-width: none; }
-  #v-perfil .pf-banner { height: 215px; }
+  #v-perfil > .pf { margin: 0; max-width: 760px; }
+  #v-perfil .pf-banner { height: 182px; }
   #v-editor .ed-prev { max-height: 47%; }
   #v-editor .ed-body { padding-inline: 30px; }
+}
+
+
+/* Profiles: simple typography, plain covers and optional color-only frames. */
+.pf {
+  margin: 0;
+  padding: 0 0 4px;
+}
+.pf-banner {
+  height: 142px;
+  border-radius: 18px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.pf-head {
+  margin-top: -33px;
+  padding: 0 8px;
+  gap: 13px;
+  align-items: flex-end;
+}
+.pf-head .profile-avatar {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  margin: 0;
+  position: relative;
+}
+.profile-avatar > .av {
+  border: 4px solid var(--bg);
+  background-position: center;
+  box-shadow: none;
+}
+.profile-frame {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  pointer-events: none;
+}
+.pf-head .pf-name {
+  gap: 4px;
+  padding: 36px 0 1px;
+  min-width: 0;
+  flex: 1;
+}
+.pf-name h2 { font-size: 24px; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.pf-name .h { font-weight: 500; font-size: 13px; overflow-wrap: anywhere; }
+.pf .pill {
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pf .bio {
+  margin: 14px 2px 0;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.pf .song {
+  margin: 18px 0 0;
+  padding: 13px;
+  border-radius: 16px;
+}
+.pf .song .k { font-size: 10px; letter-spacing: .045em; color: var(--muted); }
+.pf .song .art { width: 49px; height: 49px; border-radius: 11px; background: var(--surface2); color: var(--strong); }
+.pf .song .pbtn { background: var(--btn); border-radius: 13px; }
+.pf .info {
+  margin: 18px 2px 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  justify-content: flex-start;
+  gap: 12px 17px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 12px;
+}
+.pf .info:empty { display: none; }
+.pf .inf svg { color: var(--muted); }
+.pf .tags { margin: 14px 0 0; gap: 7px; }
+.pf .tag { border-radius: 9px; padding: 6px 11px; font-size: 12px; font-weight: 600; background: var(--surface); }
+.pf .act { margin-inline: 2px; }
+#v-perfil .ptabs { margin: 22px 0 0; }
+#v-perfil .ptabs button { font-size: 12px; white-space: nowrap; border-bottom-width: 2px; }
+#v-perfil .pbody { margin: 14px 0 0; }
+#v-perfil .pbody .card { border-radius: 16px; }
+#v-perfil .pbody .reacts button { border-radius: 11px; height: 34px; padding-inline: 11px; }
+#v-perfil > [data-act="settings"] { top: 29px !important; right: 28px !important; box-shadow: none; }
+.ed-prev { padding: 8px 12px 0; }
+.ed-prev .pf-banner { border-radius: 12px; height: 122px; }
+.ed-prev .pf { padding-inline: 12px; }
+.pcard .pb .pf-banner { border-radius: 0; }
+@media (max-width: 360px) {
+  .pf-name h2 { font-size: 22px; }
+  .pf-head { padding-inline: 4px; gap: 10px; }
+  .pf .song { gap: 9px; padding: 10px; }
+  #v-perfil > [data-act="settings"] { right: 20px !important; }
+}
+@media (min-width: 760px) {
+  #v-perfil > [data-act="settings"] { top: 40px !important; right: 48px !important; }
+  #v-perfil > .pf { margin: 0; width: 100%; }
+  #v-perfil .pf-banner { height: 182px; }
+  .pf-head { padding-inline: 12px; }
+  .pf .bio { margin-top: 18px; }
 }
